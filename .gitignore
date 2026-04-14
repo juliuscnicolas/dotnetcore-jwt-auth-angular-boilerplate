@@ -1,0 +1,27 @@
+bin/
+obj/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+logs/
+
+# Test and coverage output
+TestResults/
+coverage/
+coverage-*/
+
+# Local environment files
+.env
+.env.*
+
+# OS files
+Thumbs.db
+Desktop.ini

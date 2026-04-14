@@ -1,0 +1,39 @@
+@JwtAuthApi_HostAddress = http://localhost:5120
+@AdminToken = replace-admin-token
+
+GET {{JwtAuthApi_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+POST {{JwtAuthApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+	"email": "user1@jwt-auth-api.local",
+	"password": "User1234",
+	"userName": "user1",
+	"fullName": "User One"
+}
+
+###
+
+POST {{JwtAuthApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+	"email": "admin@jwt-auth-api.local",
+	"password": "Admin1234"
+}
+
+###
+
+GET {{JwtAuthApi_HostAddress}}/api/auth/me
+Authorization: Bearer {{AdminToken}}
+
+###
+
+GET {{JwtAuthApi_HostAddress}}/api/admin/users
+Authorization: Bearer {{AdminToken}}
+
+###
